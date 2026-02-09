@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Identity Cipher</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <header class="header">
+            <h1>Student Identity Cipher</h1>
+            <p class="subtitle">Build a unified identity string and apply a Caesar cipher.</p>
+            <span class="chip">Secure • Simple • Fast</span>
+        </header>
+
+        <div class="section-title">Identity Details</div>
+        <form id="cipherForm" novalidate>
+            <div class="field">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" placeholder="e.g. Juan Dela Cruz" autocomplete="name" />
+                <small class="hint">Letters, spaces, apostrophes, and periods only.</small>
+            </div>
+
+            <div class="field">
+                <label for="year">Year Level</label>
+                <input type="number" id="year" placeholder="1 - 4" min="1" max="4" inputmode="numeric" />
+                <small class="hint">Valid values: 1 to 4.</small>
+            </div>
+
+            <div class="field">
+                <label for="course">Course</label>
+                <input type="text" id="course" placeholder="e.g. BSIT" autocomplete="organization-title" />
+                <small class="hint">Letters, numbers, and slashes allowed.</small>
+            </div>
+
+            <div class="field">
+                <label for="key">Key N (1–25)</label>
+                <input type="number" id="key" placeholder="e.g. 3" min="1" max="25" inputmode="numeric" />
+                <small class="hint">Shift value for the Caesar cipher.</small>
+            </div>
+
+            <div class="buttons">
+                <button type="button" id="encryptBtn" class="primary">Encrypt</button>
+                <button type="button" id="decryptBtn" class="outline">Decrypt</button>
+                <button type="button" id="clearBtn" class="secondary">Clear</button>
+            </div>
+            <div class="controls">
+                <label class="toggle">
+                    <input type="checkbox" id="autoPreview" checked>
+                    <span class="toggle-track"></span>
+                    <span class="toggle-label">Auto Preview</span>
+                </label>
+            </div>
+        </form>
+
+        <div class="section-title">Cipher Output</div>
+        <div class="output" aria-live="polite">
+            <div class="output-block">
+                <div class="output-header">
+                    <p class="output-label">Combined Plaintext</p>
+                    <button type="button" id="copyPlainBtn" class="ghost">Copy</button>
+                </div>
+                <p id="plainOutput" class="output-text">—</p>
+            </div>
+
+            <div class="output-block">
+                <div class="output-header">
+                    <p class="output-label">Result</p>
+                    <button type="button" id="copyResultBtn" class="ghost">Copy</button>
+                </div>
+                <p id="resultOutput" class="output-text">—</p>
+            </div>
+        </div>
+
+        <p class="error" id="errorMsg" role="alert" aria-live="assertive"></p>
+        <p class="footer-note">Tip: Use a key between 1 and 25 for a valid Caesar shift.</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
